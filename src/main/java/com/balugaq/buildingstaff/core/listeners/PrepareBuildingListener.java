@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.jetbrains.annotations.NotNull;
 import org.metamechanists.displaymodellib.models.components.ModelCuboid;
-import org.metamechanists.displaymodellib.sefilib.entity.display.DisplayGroup;
+import dev.sefiraat.sefilib.entity.display.DisplayGroup;
 
 import java.util.Set;
 import java.util.UUID;
@@ -27,10 +27,10 @@ public class PrepareBuildingListener implements Listener {
     private static final boolean DEBUG = BuildingStaffPlugin.getInstance().getConfigManager().isDebug();
     private static final boolean DISPLAY_PROJECTION = BuildingStaffPlugin.getInstance().getConfigManager().isDisplayProjection();
     private static final ModelCuboid blockBase = new ModelCuboid()
-            .size(0.6F, 0.6F, 0.6F);
+            .scale(0.6F, 0.6F, 0.6F);
     private static final ModelCuboid border = new ModelCuboid()
             .material(Material.LIGHT_GRAY_STAINED_GLASS)
-            .size(0.7F, 0.7F, 0.7F);
+            .scale(0.7F, 0.7F, 0.7F);
 
     @EventHandler
     public void onPrepareBuilding(@NotNull PrepareBuildingEvent event) {

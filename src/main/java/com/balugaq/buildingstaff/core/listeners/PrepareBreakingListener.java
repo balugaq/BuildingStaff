@@ -4,6 +4,7 @@ import com.balugaq.buildingstaff.api.items.BreakingStaff;
 import com.balugaq.buildingstaff.api.objects.events.PrepareBreakingEvent;
 import com.balugaq.buildingstaff.implementation.BuildingStaffPlugin;
 import com.balugaq.buildingstaff.utils.Debug;
+import com.balugaq.buildingstaff.utils.SlimefunItemUtil;
 import com.balugaq.buildingstaff.utils.StaffUtil;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
@@ -20,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.metamechanists.displaymodellib.models.components.ModelCuboid;
-import org.metamechanists.displaymodellib.sefilib.entity.display.DisplayGroup;
+import dev.sefiraat.sefilib.entity.display.DisplayGroup;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -36,7 +37,7 @@ public class PrepareBreakingListener implements Listener {
 
     private static final ModelCuboid border = new ModelCuboid()
             .material(Material.RED_STAINED_GLASS)
-            .size(0.9F, 0.9F, 0.9F);
+            .scale(0.9F, 0.9F, 0.9F);
 
     @EventHandler
     public void onPrepareBreaking(@NotNull PrepareBreakingEvent event) {
@@ -65,6 +66,10 @@ public class PrepareBreakingListener implements Listener {
 
         Material material = lookingAtBlock.getType();
         if (breakingStaff.isDisabledMaterial(material)) {
+            return;
+        }
+
+        if (SlimefunItemUtil.isContainer(lookingAtBlock) && !player.isSneaking()) {
             return;
         }
 

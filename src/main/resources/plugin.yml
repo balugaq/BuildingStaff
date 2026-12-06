@@ -3,7 +3,7 @@ main: com.balugaq.buildingstaff.implementation.BuildingStaffPlugin
 depend: [ Slimefun ]
 authors: [ balugaq ]
 website: https://github.com/balugaq/BuildingStaff
-version: ${project.version}
+version: ${version}
 api-version: 1.20
 commands:
   buildingstaff:

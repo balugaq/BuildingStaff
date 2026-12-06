@@ -1,6 +1,7 @@
 package com.balugaq.buildingstaff.utils;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun4.api.geo.GEOResource;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
@@ -8,6 +9,8 @@ import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.core.attributes.Radioactive;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import lombok.experimental.UtilityClass;
+import org.bukkit.block.Block;
+import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,6 +19,10 @@ import java.util.Objects;
 @SuppressWarnings("unused")
 @UtilityClass
 public class SlimefunItemUtil {
+    public static boolean isContainer(@NotNull Block block) {
+        return block.getState() instanceof InventoryHolder || StorageCacheUtils.getMenu(block.getLocation()) != null;
+    }
+
     @CanIgnoreReturnValue
     public static @NotNull SlimefunItem registerItem(@NotNull SlimefunItem item, @NotNull SlimefunAddon addon) {
         item.register(addon);

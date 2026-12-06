@@ -1,5 +1,6 @@
 package com.balugaq.buildingstaff.api.items;
 
+import com.balugaq.buildingstaff.utils.SlimefunItemUtil;
 import com.balugaq.buildingstaff.utils.StaffUtil;
 import com.destroystokyo.paper.MaterialTags;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
@@ -91,6 +92,11 @@ public abstract class BreakingStaff extends SlimefunItem implements Staff {
 
             Material material = lookingAtBlock.getType();
             if (isDisabledMaterial(material)) {
+                return;
+            }
+
+            // Containers open their GUI on a normal right-click, so only break them while sneaking.
+            if (SlimefunItemUtil.isContainer(lookingAtBlock) && !player.isSneaking()) {
                 return;
             }
 
