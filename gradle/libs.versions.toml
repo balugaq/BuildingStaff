@@ -3,7 +3,7 @@
 # alias 一律 kebab-case，Kotlin DSL 访问时自动转驼峰（如 `paper-api` → `libs.paper.api`）。
 
 [versions]
-paper-api = "1.20.1-R0.1-SNAPSHOT"
+paper-api = "26.3.build.273-stable"
 slimefun4 = "2024.3"
 guizhan-lib-plugin = "1.7.6"
 lombok = "1.18.48"
