@@ -5,7 +5,7 @@
 [versions]
 paper-api = "1.20.1-R0.1-SNAPSHOT"
 slimefun4 = "2024.3"
-guizhan-lib-plugin = "1.7.6"
+guizhan-lib-plugin = "2.5.0"
 bstats = "3.1.0"
 lombok = "1.18.48"
 sefilib = "0.3.0"
