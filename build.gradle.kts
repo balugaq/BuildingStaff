@@ -17,6 +17,7 @@ dependencies {
     compileOnly(libs.paper.api)
     compileOnly(libs.slimefun4)
     compileOnly(libs.guizhan.lib.plugin)
+    compileOnly(libs.bstats.bukkit)
 
     compileOnly(libs.findbugs.annotations) {
         exclude("net.jcip", "jcip-annotations")

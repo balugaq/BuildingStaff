@@ -6,6 +6,7 @@
 paper-api = "1.20.1-R0.1-SNAPSHOT"
 slimefun4 = "2024.3"
 guizhan-lib-plugin = "1.7.6"
+bstats = "3.1.0"
 lombok = "1.18.48"
 sefilib = "0.3.0"
 findbugs-annotations = "3.0.1u2"
@@ -17,6 +18,7 @@ run-paper = "3.1.0"
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
 slimefun4 = { module = "com.github.SlimefunGuguProject:Slimefun4", version.ref = "slimefun4" }
 guizhan-lib-plugin = { module = "net.guizhanss:GuizhanLibPlugin", version.ref = "guizhan-lib-plugin" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 sefilib = { module = "dev.sefiraat:SefiLib", version.ref = "sefilib" }
 findbugs-annotations = { module = "com.google.code.findbugs:annotations", version.ref = "findbugs-annotations" }
