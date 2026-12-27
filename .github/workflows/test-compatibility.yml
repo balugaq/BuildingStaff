@@ -84,7 +84,7 @@ jobs:
           mkdir -p server/plugins
 
           # 依赖插件
-          # Networks 的 plugin.yml 里 depend: [Slimefun]，不装 Slimefun 会被 Bukkit 拒绝启用
+          # BuildingStaff 的 plugin.yml 里 depend: [Slimefun]，不装 Slimefun 会被 Bukkit 拒绝启用
           # 用 GuguProject 构建源（与仓库编译目标对齐）
           curl -L -o server/plugins/Slimefun4.jar \
             "https://resources.guizhanss.com/api/v1/projects/Slimefun4/versions/master-271/download"
@@ -206,10 +206,14 @@ jobs:
           cd server
           rm -f in.fifo
           mkfifo in.fifo
-          ( for i in $(seq 1 110); do grep -q 'Done (' console.log 2>/dev/null && break; sleep 5; done; sleep 5; echo stop > in.fifo ) &
+          # 以 O_RDWR 占住 FIFO 两端：否则 `< in.fifo` 会阻塞到监视进程写完 stop 才放行，而监视进程在等
+          # console.log 的 Done 行——服务端压根没启动，死锁到 550s 空转 + 600s timeout 才结束
+          exec 3<>in.fifo
+          ( for i in $(seq 1 110); do grep -q 'Done (' console.log 2>/dev/null && break; sleep 5; done; sleep 5; echo stop >&3 ) &
           MON_PID=$!
-          timeout 600 java -Xmx2G -jar paper.jar nogui < in.fifo > console.log 2>&1 || true
+          timeout 600 java -Xmx2G -jar paper.jar nogui <&3 > console.log 2>&1 || true
           kill $MON_PID 2>/dev/null || true
+          exec 3>&-
           rm -f in.fifo
           cd ..
 
