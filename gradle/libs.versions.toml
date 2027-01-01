@@ -6,7 +6,7 @@
 paper-api = "1.20.1-R0.1-SNAPSHOT"
 slimefun4 = "2024.3"
 guizhan-lib-plugin = "2.5.0"
-bstats = "3.1.0"
+bstats = "3.2.1"
 lombok = "1.18.48"
 sefilib = "0.3.0"
 findbugs-annotations = "3.0.1u2"
